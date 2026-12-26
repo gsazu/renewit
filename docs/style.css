@@ -1,0 +1,99 @@
+/* The colours are those of the app: see AppDesign.kt */
+:root {
+  color-scheme: light dark;
+  --background: #E9EEF1; --surface: #F6F9FA; --tile: #D0DEE6; --on-tile: #1E343F;
+  --text: #17232B; --muted: #475A66; --line: #C3CFD6; --primary: #1D5F78;
+  --petrol: #123F51; --petrol-line: #1C4D60; --on-petrol: #F4FAFC; --petrol-muted: #A9CEDB; --amber: #E7BE74;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #11181C; --surface: #1A2328; --tile: #2F444F; --on-tile: #D3E2E9;
+    --text: #DDE6EA; --muted: #A4B5BE; --line: #35454E; --primary: #8DC3D6;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--text);
+  font: 17px/1.6 Roboto, system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", "Noto Sans Gurmukhi", sans-serif; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--primary); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.muted { color: var(--muted); }
+
+/* Top bar and footer */
+.bar { background: var(--petrol); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--on-petrol); font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.bar nav { display: flex; gap: 20px; }
+.bar nav a { color: var(--petrol-muted); text-decoration: none; padding-block: 8px; }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--on-petrol); }
+footer { border-top: 1px solid var(--line); margin-top: 88px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 28px; color: var(--muted); font-size: .95rem; }
+
+/* Home page */
+.hero { background: var(--petrol); color: var(--on-petrol); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding-top: 40px; }
+.hero h1 { font-size: clamp(2.2rem, 5.6vw, 3.7rem); font-weight: 700; letter-spacing: -.02em; }
+.hero p { color: var(--petrol-muted); font-size: 1.15rem; margin-top: 20px; max-width: 34em; }
+.hero .store { display: inline-block; color: var(--petrol); background: var(--amber); font-weight: 600; text-decoration: none; border-radius: 16px; padding: 14px 24px; margin-top: 28px; }
+.hero .store:hover { background: var(--on-petrol); }
+.hero .store:focus-visible { outline-color: var(--on-petrol); border-radius: 16px; }
+.hero .phone { align-self: end; border-bottom: 0; border-radius: 26px 26px 0 0; max-height: 540px; overflow: hidden; }
+.phone { border: 8px solid var(--petrol-line); border-radius: 26px; overflow: hidden; width: 100%; max-width: 320px; margin-inline: auto; }
+.section { padding-top: 88px; }
+.section > p { max-width: 40em; margin-top: 12px; }
+.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.steps .phone { border-color: var(--line); margin-bottom: 24px; }
+.steps p { color: var(--muted); margin-top: 6px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.split > div > p { margin-top: 12px; }
+
+/* The alerts, drawn as the app draws them */
+.timeline { list-style: none; margin: 0; padding: 24px; background: var(--surface); border-radius: 24px; }
+.timeline li { position: relative; padding: 0 0 24px 58px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 4px; width: 40px; height: 40px; border-radius: 50%; background: var(--tile); }
+.timeline li::after { content: ""; position: absolute; left: 15px; top: 19px; width: 10px; height: 10px; border-radius: 50%; background: var(--on-tile); }
+.timeline li:first-child::before { background: var(--petrol); }
+.timeline li:first-child::after { background: var(--amber); }
+.timeline li:not(:last-child) { background: linear-gradient(var(--line), var(--line)) 19px 44px / 2px 100% no-repeat; }
+.timeline b { display: block; }
+.timeline span { color: var(--muted); }
+
+.spoken { margin: 0; padding: 0; list-style: none; }
+.spoken li { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 1.3rem; line-height: 1.45; }
+.spoken li:last-child { border: 0; }
+.spoken small { display: block; color: var(--muted); font-size: .95rem; }
+.private { background: var(--petrol); color: var(--on-petrol); border-radius: 28px; padding: clamp(28px, 5vw, 56px); margin-top: 88px; }
+.private p, .private li { color: var(--petrol-muted); }
+.private ul { margin: 24px 0; padding-left: 20px; display: grid; gap: 10px; max-width: 44em; }
+.private li::marker { color: var(--amber); }
+.private strong { color: var(--on-petrol); }
+.private a { color: var(--amber); }
+
+/* Privacy policy */
+.policy { max-width: 720px; padding-top: 56px; }
+.policy h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.policy h2 { font-size: 1.35rem; margin-top: 44px; }
+.policy h3 { margin-top: 24px; }
+.policy p, .policy ul { margin-top: 12px; }
+.policy ul { padding-left: 22px; }
+.policy li { margin-top: 8px; }
+.summary { background: var(--surface); border-left: 5px solid var(--amber); border-radius: 14px; padding: 20px 24px; margin-top: 28px; }
+.summary p { margin: 0; }
+.table { overflow-x: auto; margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 800px) {
+  .hero .wrap, .split { grid-template-columns: 1fr; gap: 40px; }
+  .hero .phone { max-height: 420px; max-width: 290px; }
+  .steps { grid-template-columns: 1fr; gap: 56px; }
+  .section, .private { padding-top: 64px; }
+  .private { margin-top: 64px; padding-top: 32px; }
+}
