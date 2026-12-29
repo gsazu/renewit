@@ -1,2 +1,2 @@
 # renewit
-Website and privacy policy of RenewIt, an app that reminds you before your documents expire
+Website and privacy policy of Renewit, an app that reminds you before your documents expire
